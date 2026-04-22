@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.mydbhos.myapp.member.dao.IMemberDAO">
+
+    <!-- 회원가입 -->
+    <insert id="insertMember" parameterType="com.mydbhos.myapp.member.vo.MemberVO">
+        INSERT INTO MEMBER (
+            ID, PASSWORD, NAME, EMAIL, PHONE, REG_DATE
+        ) VALUES (
+            #{id}, #{password}, #{name}, #{email}, #{phone}, SYSDATE
+        )
+    </insert>
+
+    <!-- ID로 회원 조회 (로그인, 중복체크 등) -->
+    <select id="getMemberById" parameterType="com.mydbhos.myapp.member.vo.MemberVO"
+            resultType="com.mydbhos.myapp.member.vo.MemberVO">
+        SELECT 
+            ID, PASSWORD, NAME, EMAIL, PHONE, REG_DATE
+        FROM MEMBER
+        WHERE ID = #{id}
+    </select>
+
+  
+
+</mapper>
